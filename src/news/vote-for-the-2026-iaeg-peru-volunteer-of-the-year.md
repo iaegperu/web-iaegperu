@@ -1,6 +1,6 @@
 ---
 title: Vote for the 2026 IAEG Peru Volunteer of the Year!
-date: 2026-12-01
+date: 2026-11-29
 image: /assets/images/post-votacion-voluntario-2026-canva.pptx.png
 summary: "Vote for the 2026 IAEG Peru Volunteer of the Year! Honor members
   advancing engineering geology and geosciences "
