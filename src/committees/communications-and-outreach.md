@@ -68,8 +68,9 @@ volunteers:
     linkedin: https://linkedin.com/in/claudia-sanchez
   - year: "2024"
     name: Rubén Romero Mayma
-    role: Graduate in Geological Engineering
-    photo: /assets/images/ruben.jpg
+    role: BSc in Geological Engineering
+    photo: /assets/images/ruben-romero-sin-fondo-recortada.png
+    linkedin: https://www.linkedin.com/in/rub%C3%A9n-eduardo-romero-mayma-a12354204/
   - year: "2022"
     name: Judith Sullon
     role: PhD Student in Geological Engineering
