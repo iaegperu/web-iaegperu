@@ -75,6 +75,7 @@ volunteers:
     name: Judith Sullon
     role: PhD Student in Geological Engineering
     photo: /assets/images/judith-nobckblanc-1-.png
+    linkedin: https://www.linkedin.com/in/judith-sull%C3%B3n-446907114/
   - year: "2023"
     name: Karla Tene
     role: PhD Student in Environmental Science
