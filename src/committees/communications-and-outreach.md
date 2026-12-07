@@ -80,6 +80,7 @@ volunteers:
     name: Karla Tene
     role: PhD Student in Environmental Science
     photo: /assets/images/karla-tene-sin-fondo-recortada.png
+    linkedin: https://www.linkedin.com/in/karla-tene-ram%C3%ADrez-633599140/
   - year: "2026"
     name: Jenny Vasquez
     role: Magister in Environmental Sciences
