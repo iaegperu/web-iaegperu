@@ -165,17 +165,6 @@ collections:
 
           - { label: "Latest — Eyebrow", name: "latestEyebrow", widget: "string" }
           - { label: "Latest — Title", name: "latestTitle", widget: "string" }
-          - label: "Latest — Cards (News & Events)"
-            name: "latestCards"
-            widget: "list"
-            summary: "{{fields.title}}"
-            fields:
-              - { label: "Image", name: "image", widget: "image", required: false }
-              - { label: "Tag (small label)", name: "tag", widget: "string" }
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "Text", name: "text", widget: "text" }
-              - { label: "Link text", name: "linkText", widget: "string" }
-              - { label: "Link URL", name: "linkUrl", widget: "string" }
       - label: "About Us"
         name: "about"
         file: "src/about.html"
@@ -299,14 +288,18 @@ collections:
         file: "src/events.html"
         fields:
           - { label: "Title", name: "title", widget: "string", required: false }
-          - label: "Event List"
+          - label: "Events"
+            label_singular: "Event"
             name: "events"
             widget: "list"
-            summary: "{{fields.title}}"
+            collapsed: true
+            add_to_top: true
+            summary: "{{fields.startDate}} · {{fields.title}}"
+            hint: "Order here does not matter: the website sorts events by Start date automatically. New events are added at the top."
             fields:
               - { label: "Title", name: "title", widget: "string" }
-              - { label: "Start date", name: "startDate", widget: "string", required: false, hint: "Formato YYYY-MM-DD (ej. 2026-12-07). Se usa para ordenar los eventos y elegir el evento más actual en la Home." }
-              - { label: "End date", name: "endDate", widget: "string", required: false, hint: "YYYY-MM-DD. Dejar vacío si el evento dura un solo día. El evento pasa a 'Past' al terminar esta fecha." }
+              - { label: "Start date", name: "startDate", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", picker_utc: false, hint: "Pick the day from the calendar. REQUIRED: it decides in which section the event appears (Upcoming / this year / Past)." }
+              - { label: "End date (only for multi-day events)", name: "endDate", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", picker_utc: false, required: false, hint: "Leave empty for one-day events. The event moves to the past after this day." }
               - { label: "Date label (short, for the badge)", name: "dateLabel", widget: "string", hint: "e.g. SEP 2-4, 2026" }
               - { label: "Full date/time", name: "dateFull", widget: "string", required: false }
               - { label: "Location", name: "location", widget: "string", required: false }

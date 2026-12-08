@@ -38,6 +38,12 @@ module.exports = function (eleventyConfig) {
   // eventsNewestFirst: sorts events newest-first (events without startDate go last).
   // currentEvent: the nearest upcoming event; if none is upcoming, the most recent one.
   const evTime = (e) => (e && e.startDate ? new Date(e.startDate).getTime() : NaN);
+  // isoDay: always returns "YYYY-MM-DD" whether the CMS saved a string or a Date.
+  eleventyConfig.addFilter("isoDay", (v) => {
+    if (!v) return "";
+    const d = new Date(v);
+    return isNaN(d.getTime()) ? String(v) : d.toISOString().slice(0, 10);
+  });
   eleventyConfig.addFilter("eventsNewestFirst", (events) => {
     return [...(events || [])].sort((a, b) => {
       const ta = evTime(a), tb = evTime(b);

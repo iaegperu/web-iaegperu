@@ -10,5 +10,42 @@
        automatically. Update deliberately by changing this number when you're
        ready to test a newer release. -->
   <script src="https://unpkg.com/decap-cms@3.11.0/dist/decap-cms.js"></script>
+  <script>
+    // Friendly live preview for the Events page: shows the same three sections
+    // visitors will see (Upcoming / this year / Past), sorted by Start date.
+    (function () {
+      var h = React.createElement;
+      CMS.registerPreviewStyle(
+        "body{font-family:Inter,Arial,sans-serif;margin:0;padding:16px;color:#1A1315;background:#fff}" +
+        "h2{font-size:15px;color:#7D0A0A;border-bottom:2px solid #ECDCD2;padding-bottom:4px;margin:18px 0 8px}" +
+        ".c{display:flex;gap:12px;border:1px solid #ECDCD2;border-radius:10px;padding:10px;margin-bottom:8px}" +
+        ".d{min-width:64px;text-align:center;background:#C1272D;color:#fff;border-radius:8px;padding:6px 4px;font-weight:700;font-size:12px}" +
+        ".d b{display:block;font-size:20px}.t{font-weight:700}.m{font-size:12px;color:#4A3D40}" +
+        ".w{background:#fff3cd;border:1px solid #e0b100;padding:6px 8px;border-radius:6px;font-size:12px;margin-bottom:8px}",
+        { raw: true }
+      );
+      var MON = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+      function iso(v){ if(!v) return ""; var d=new Date(v); return isNaN(d)?String(v):d.toISOString().slice(0,10); }
+      var Events = function (props) {
+        var data = props.entry.get("data").toJS();
+        var list = (data.events || []).map(function (e) { return Object.assign({}, e, { s: iso(e.startDate), en: iso(e.endDate) || iso(e.startDate) }); });
+        var today = new Date().toISOString().slice(0, 10), year = today.slice(0, 4);
+        var up = list.filter(function (e) { return e.s && e.en >= today; }).sort(function (a, b) { return a.s < b.s ? -1 : 1; });
+        var yr = list.filter(function (e) { return e.s && e.en < today && e.s.slice(0, 4) === year; }).sort(function (a, b) { return a.s < b.s ? 1 : -1; });
+        var past = list.filter(function (e) { return !e.s || (e.en < today && e.s.slice(0, 4) !== year); }).sort(function (a, b) { return a.s < b.s ? 1 : -1; });
+        var card = function (e, i) {
+          var d = e.s ? new Date(e.s + "T00:00:00") : null;
+          return h("div", { className: "c", key: i },
+            h("div", { className: "d" }, d ? [MON[d.getMonth()], h("b", { key: "b" }, d.getDate()), d.getFullYear()] : "?"),
+            h("div", null, h("div", { className: "t" }, e.title || "(no title)"),
+              h("div", { className: "m" }, [e.dateFull, e.location].filter(Boolean).join(" · ")),
+              !e.s ? h("div", { className: "w" }, "⚠ No Start date: this event will be listed as past.") : null));
+        };
+        var sec = function (t, a) { return a.length ? h("div", null, h("h2", null, t + " (" + a.length + ")"), a.map(card)) : null; };
+        return h("div", null, sec("Upcoming events", up), sec(year + " events", yr), sec("Past events", past));
+      };
+      CMS.registerPreviewTemplate("events_page", Events);
+    })();
+  </script>
 </body>
 </html>

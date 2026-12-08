@@ -159,7 +159,7 @@ section.alt { background: var(--gris-claro); }
 
 /* ---------- Volunteers of the Year — "Honor Roll" ---------- */
 .honor-roll { margin: 56px 0 0; padding-top: 40px; border-top: 1px solid var(--linea-sutil); }
-.honor-roll-intro { max-width: 60ch; margin-top: -0.3em; }
+.honor-roll-intro { max-width: none; width: 100%; margin-top: -0.3em; }
 .honor-year { margin-top: 36px; }
 .honor-year-label {
   font-family: var(--mono); font-size: .78rem; font-weight: 500;

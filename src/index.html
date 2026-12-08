@@ -63,15 +63,6 @@ whatWeDoCards:
 latestEyebrow: Latest
 layout: layout.njk
 latestTitle: News & upcoming events
-latestCards:
-  - image: /Geoscience Expo 2026.jpg
-    livePreview: true
-    tag: News
-    title: Joining Efforts with CGECC to Organize the next Olympiad
-    text: A look at the association's participation in this year's national
-      geoscience exhibition.
-    linkText: Read the news
-    linkUrl: /news.html
 ---
 <section class="hero">
   <div class="wrap">
@@ -129,23 +120,21 @@ latestCards:
       <h2>{{ latestTitle }}</h2>
     </div>
     <div class="grid cols-2">
-      {% for card in latestCards %}
+      {# News card: automatic, always the newest news post #}
+      {% set latestPost = collections.news | last %}
+      {% if latestPost %}
       <div class="card">
-        {% if card.livePreview %}
         <div class="page-thumb">
-          <iframe src="{{ card.linkUrl }}" title="{{ card.title }} preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+          <iframe src="{{ latestPost.url }}" title="{{ latestPost.data.title }} preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
         </div>
-        {% elif card.image %}
-        <img src="{{ card.image }}" alt="{{ card.title }}">
-        {% endif %}
         <div class="body">
-          <div class="meta">{{ card.tag }}</div>
-          <h3>{{ card.title }}</h3>
-          <p>{{ card.text }}</p>
-          <a href="{{ card.linkUrl }}">{{ card.linkText }} &rarr;</a>
+          <div class="meta">News &middot; {{ latestPost.date | readableDate }}</div>
+          <h3>{{ latestPost.data.title }}</h3>
+          <p>{{ latestPost.data.summary }}</p>
+          <a href="{{ latestPost.url }}">Read the news &rarr;</a>
         </div>
       </div>
-      {% endfor %}
+      {% endif %}
 
       {% set nextEvent = collections.eventsPage[0].data.events | currentEvent %}
       {% if nextEvent %}

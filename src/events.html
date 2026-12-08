@@ -100,7 +100,7 @@ internationalUrl: https://iaeg.info
     <div id="ev-list">
       {% for e in events | eventsNewestFirst %}
       <article class="ev-card"
-               data-start="{{ e.startDate }}" data-end="{{ e.endDate or e.startDate }}"
+               data-start="{{ e.startDate | isoDay }}" data-end="{{ (e.endDate or e.startDate) | isoDay }}"
                data-text="{{ (e.title ~ ' ' ~ e.location ~ ' ' ~ e.description) | lower | striptags | escape }}">
         <div class="ev-date" aria-hidden="true">
           <span class="m"></span><span class="d"></span><span class="y"></span>
