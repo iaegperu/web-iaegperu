@@ -28,11 +28,32 @@ module.exports = function (eleventyConfig) {
     return collectionApi.getFilteredByGlob("src/partners.html");
   });
   // Explicit "eventsPage" collection — points at src/events.html so we can
-  // pull the next upcoming event on the Home page
+  // pull the current event on the Home page
   // (e.g. "{{ collections.eventsPage[0].data.events[0] }}") instead of a
   // hardcoded event card that goes stale.
   eleventyConfig.addCollection("eventsPage", (collectionApi) => {
     return collectionApi.getFilteredByGlob("src/events.html");
+  });
+  // Events helpers. Each event has an ISO "startDate" (YYYY-MM-DD) set in the CMS.
+  // eventsNewestFirst: sorts events newest-first (events without startDate go last).
+  // currentEvent: the nearest upcoming event; if none is upcoming, the most recent one.
+  const evTime = (e) => (e && e.startDate ? new Date(e.startDate).getTime() : NaN);
+  eleventyConfig.addFilter("eventsNewestFirst", (events) => {
+    return [...(events || [])].sort((a, b) => {
+      const ta = evTime(a), tb = evTime(b);
+      if (isNaN(ta) && isNaN(tb)) return 0;
+      if (isNaN(ta)) return 1;
+      if (isNaN(tb)) return -1;
+      return tb - ta;
+    });
+  });
+  eleventyConfig.addFilter("currentEvent", (events) => {
+    const list = (events || []).filter((e) => !isNaN(evTime(e)));
+    if (!list.length) return (events || [])[0];
+    const today = new Date(new Date().toISOString().slice(0, 10)).getTime();
+    const upcoming = list.filter((e) => evTime(e) >= today).sort((a, b) => evTime(a) - evTime(b));
+    if (upcoming.length) return upcoming[0];
+    return list.sort((a, b) => evTime(b) - evTime(a))[0];
   });
   // Formats a date like "January 15, 2026" for news posts
   eleventyConfig.addFilter("readableDate", (dateObj) => {

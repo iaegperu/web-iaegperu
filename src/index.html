@@ -147,7 +147,7 @@ latestCards:
       </div>
       {% endfor %}
 
-      {% set nextEvent = collections.eventsPage[0].data.events[0] %}
+      {% set nextEvent = collections.eventsPage[0].data.events | currentEvent %}
       {% if nextEvent %}
       <div class="card">
         <div class="page-thumb">
@@ -164,3 +164,8 @@ latestCards:
     </div>
   </div>
 </section>
+
+{% for c in collections.committees %}{% if c.fileSlug == "communications-and-outreach" and c.data.volunteers and c.data.volunteers.length %}
+{% set volunteersList = c.data.volunteers %}{% set honorRollClass = "" %}
+{% include "volunteers-honor-roll.njk" %}
+{% endif %}{% endfor %}

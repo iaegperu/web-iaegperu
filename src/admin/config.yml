@@ -305,6 +305,8 @@ collections:
             summary: "{{fields.title}}"
             fields:
               - { label: "Title", name: "title", widget: "string" }
+              - { label: "Start date", name: "startDate", widget: "string", required: false, hint: "Formato YYYY-MM-DD (ej. 2026-12-07). Se usa para ordenar los eventos y elegir el evento más actual en la Home." }
+              - { label: "End date", name: "endDate", widget: "string", required: false, hint: "YYYY-MM-DD. Dejar vacío si el evento dura un solo día. El evento pasa a 'Past' al terminar esta fecha." }
               - { label: "Date label (short, for the badge)", name: "dateLabel", widget: "string", hint: "e.g. SEP 2-4, 2026" }
               - { label: "Full date/time", name: "dateFull", widget: "string", required: false }
               - { label: "Location", name: "location", widget: "string", required: false }
