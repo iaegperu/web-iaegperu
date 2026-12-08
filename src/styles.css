@@ -563,11 +563,11 @@ inset: 0;
 .ev-actions { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:14px; }
 .ev-more { background:none; border:none; color:var(--azul-medio); text-decoration:underline; cursor:pointer; font:inherit; padding:0; }
 .ev-more[hidden] { display:none; }
-.ev-img { width:220px; max-height:150px; object-fit:cover; border-radius:10px; }
+.ev-img { width:200px; height:200px; aspect-ratio:1/1; object-fit:cover; border-radius:10px; } /* square, for Instagram-size flyers */
 .is-past .ev-body h3 { color:var(--texto-suave); }
 #ev-empty { text-align:center; padding:40px 0; }
 @media (max-width:760px) {
   .ev-card { grid-template-columns:64px 1fr; gap:14px; }
-  .ev-img { grid-column:1 / -1; width:100%; max-height:200px; }
+  .ev-img { grid-column:1 / -1; width:100%; max-width:340px; height:auto; aspect-ratio:1/1; }
 }
 .ev-none { padding:22px 0; color:var(--texto-suave); font-style:italic; }
